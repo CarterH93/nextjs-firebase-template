@@ -1,8 +1,7 @@
 "use client";
 
-import { getAuthRedirectTarget } from "@/lib/utils";
+import { replaceAfterAuth } from "@/lib/auth-navigation";
 import { useAuth } from "@/context/auth";
-import { useRouter } from "next/navigation";
 import { Button } from "./ui/button";
 import { toast } from "sonner";
 import { useState } from "react";
@@ -21,7 +20,6 @@ export default function ContinueWithGoogleButton({
   returnTo,
 }: ContinueWithGoogleButtonProps) {
   const auth = useAuth();
-  const router = useRouter();
   const [isPending, setIsPending] = useState(false);
 
   const handleClick = async () => {
@@ -34,8 +32,7 @@ export default function ContinueWithGoogleButton({
         await auth.loginWithGoogle();
       }
 
-      router.replace(getAuthRedirectTarget(returnTo));
-      router.refresh();
+      replaceAfterAuth(returnTo);
     } catch (error) {
       const code = getFirebaseErrorCode(error);
       const message = getErrorMessage(error);
@@ -52,6 +49,14 @@ export default function ContinueWithGoogleButton({
 
       if (code === "auth/popup-closed-by-user") {
         toast.error("Google sign-in was cancelled");
+        return;
+      }
+
+      if (code === "auth/unauthorized-domain") {
+        toast.error("Google sign-in is not enabled for this domain", {
+          description:
+            "Add this Vercel domain in Firebase Authentication authorized domains.",
+        });
         return;
       }
 

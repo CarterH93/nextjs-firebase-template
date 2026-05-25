@@ -11,10 +11,9 @@ import {
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/context/auth";
 import { getFirebaseErrorCode } from "@/lib/firebase-auth-errors";
-import { getAuthRedirectTarget } from "@/lib/utils";
+import { replaceAfterAuth } from "@/lib/auth-navigation";
 import { registerUserSchema } from "@/validation/registerUser";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
 import { useForm, type FieldPath } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -57,7 +56,6 @@ function TextField({
 
 export default function RegisterForm({ returnTo }: { returnTo: string | null }) {
   const auth = useAuth();
-  const router = useRouter();
 
   const form = useForm<RegisterFormValues>({
     resolver: zodResolver(registerUserSchema),
@@ -86,8 +84,7 @@ export default function RegisterForm({ returnTo }: { returnTo: string | null }) 
       description: "Your account was created successfully!",
     });
 
-    router.replace(getAuthRedirectTarget(returnTo));
-    router.refresh();
+    replaceAfterAuth(returnTo);
   };
 
   return (
