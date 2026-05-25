@@ -1,3 +1,7 @@
+Follow this notion document for directions on how to setup the template with a brand new nextjs project.
+https://www.notion.so/carterhawkins/Main-Setup-367241224f14806e8e8ef1a3853240ae?source=copy_link
+
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
